@@ -17,8 +17,20 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+/**
+ * Normal User Route
+ */
 Route::get('/dashboard', function () {
-    return view('dashboard');
+   
+    return view('user.dashboard'); 
 })->middleware(['auth'])->name('dashboard');
+
+/**
+ * Admin Dedicated Route
+ */
+Route::get('/admin/dashboard', function () {
+   
+    return view('admin.dashboard'); 
+})->middleware(['auth'])->name('admin.dashboard');
 
 require __DIR__.'/auth.php';

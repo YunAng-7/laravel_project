@@ -29,10 +29,18 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request)
     {
         $request->authenticate();
-
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+    // 1. Get user info
+        $user = Auth::user();
+
+    // 2. Logic: Redirect based on role
+        if ($user->role === 'admin') {
+        return redirect()->intended('/admin/dashboard');
+    }
+
+    // 3. Default for normal users
+    return redirect()->intended(RouteServiceProvider::HOME);
     }
 
     /**
